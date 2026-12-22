@@ -1,0 +1,4 @@
+node_modules/
+dist/
+stashlog-dist*
+.DS_Store
