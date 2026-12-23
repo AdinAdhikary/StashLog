@@ -69,7 +69,7 @@ All binaries are available on the [Releases](https://github.com/AdinAdhikary/Sta
 ### **_Install & Security Notes_**
 
 - **Unsigned Windows builds:** Windows SmartScreen may show a warning on first launch — click **More info → Run anyway**.
-- **Unsigned macOS builds:** macOS Gatekeeper may block the app on first launch because it is not notarized — right-click **StashLog → Open** (or allow it in **System Settings → Privacy & Security → Open Anyway**).
+- **Unsigned macOS builds:** Because this app is not notarized with a paid Apple Developer ID, macOS may show *"StashLog is damaged and can't be opened. You should move it to the Trash."* After dragging `StashLog.app` into `/Applications`, run `xattr -cr /Applications/StashLog.app` in Terminal once, then open the app normally.
 - **Android sideloading:** Enable **Install from unknown sources** if prompted when installing `StashLog-Android.apk`.
 - **Linux AppImage:** Make the file executable (`chmod +x StashLog-x86_64.AppImage`) before running it, or install `StashLog-amd64.deb` on Debian/Ubuntu-based distributions with `sudo dpkg -i StashLog-amd64.deb`.
 
