@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StashLog</string>
+    <string name="title_activity_main">StashLog</string>
+    <string name="package_name">com.stashlog.app</string>
+    <string name="custom_url_scheme">com.stashlog.app</string>
+</resources>
