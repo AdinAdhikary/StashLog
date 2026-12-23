@@ -27,6 +27,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Upscale icon for macOS build
+        if: runner.os == 'macOS'
+        run: |
+          if [ -f "build/icon.png" ]; then
+            sips -z 1024 1024 build/icon.png --out build/icon.png
+          fi
+
       - name: Build & Upload Desktop Installers
         run: npx electron-builder --publish always
         env:
@@ -75,9 +82,12 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Rename APK for Release
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "StashLog Android APK.apk"
+
       - name: Upload APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: StashLog Android APK.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
