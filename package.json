@@ -1,12 +1,15 @@
 {
   "name": "stashlog",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "StashLog — Simple Money In & Money Out",
   "author": "StashLog",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win"
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
   },
   "build": {
     "appId": "com.stashlog.app",
@@ -22,7 +25,10 @@
       "main.js"
     ],
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "icon": "build/icon.ico",
       "artifactName": "${productName}.${ext}"
     },
@@ -36,7 +42,23 @@
       "installerIcon": "build/installerIcon.ico",
       "uninstallerIcon": "build/uninstallerIcon.ico"
     },
-    "publish": null
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.finance",
+      "artifactName": "${productName}-${arch}.${ext}",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "artifactName": "${productName}-${arch}.${ext}"
+    }
   },
   "devDependencies": {
     "electron": "^35.0.0",
