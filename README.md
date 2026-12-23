@@ -1,44 +1,40 @@
-# StashLog
+<div align="center">
 
-**StashLog** is a private, offline-first **Money In & Money Out** desktop and web tracker built for people with irregular income, multiple pockets, and informal IOUs. It runs on an Electron desktop shell (`main.js` + `electron-builder`) backed by a single-file web application (`index.html`), a Web App Manifest (`manifest.json`), and a service worker (`sw.js`)[cite: 3, 4, 5, 7, 8]. All balances, categories, notes, and settings stay local in `localStorage`—no accounts, no cloud sync, and no backend server[cite: 8].
+  <img src="build/icon.png" alt="StashLog Logo" width="140" />
 
-> **Downloading for Windows?** Go straight to **[Releases](https://github.com/0hStealth/stashlog/releases/latest)** and grab **`StashLog-Setup.exe`** (installer) or **`StashLog.exe`** (portable)[cite: 5]. Do **not** download **Source code (zip)** or **tar.gz** expecting prebuilt binaries.
+  <h1>StashLog</h1>
+
+  <p>
+    <strong>Simple, private, offline-first Money In & Money Out tracker.</strong>
+  </p>
+
+  <p>
+    <a href="https://github.com/AdinAdhikary/StashLog/releases/latest">
+      <img src="https://img.shields.io/github/v/release/AdinAdhikary/StashLog?style=flat-square&label=version&color=2ea44f" alt="Latest Version" />
+    </a>
+    <a href="https://github.com/AdinAdhikary/StashLog/releases">
+      <img src="https://img.shields.io/github/downloads/AdinAdhikary/StashLog/total?style=flat-square&label=downloads&color=0969da" alt="Total Downloads" />
+    </a>
+    <img src="https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square" alt="Platform: Windows" />
+    <img src="https://img.shields.io/badge/storage-100%25%20local-555555?style=flat-square" alt="100% Local Storage" />
+  </p>
+
+  <p>
+    <a href="https://github.com/AdinAdhikary/StashLog/releases/latest/download/StashLog-Setup.exe">Download Installer (.exe)</a> •
+    <a href="https://github.com/AdinAdhikary/StashLog/releases/latest/download/StashLog.exe">Download Portable (.exe)</a> •
+    <a href="#features">Features</a> •
+    <a href="#local-development">Development</a>
+  </p>
+
+</div>
 
 ---
 
-## Table of Contents
+## Overview
 
-- [Why StashLog Exists](#why-stashlog-exists)
-- [Downloads & Installation](#downloads--installation)
-  - [Windows (Installer & Portable)](#windows-installer--portable)
-  - [macOS & Linux](#macos--linux)
-  - [Mobile (PWA & Future Native Track)](#mobile-pwa--future-native-track)
-- [Features & How They Work](#features--how-they-work)
-  - [Multi-Pocket Balances & Transfers](#multi-pocket-balances--transfers)
-  - [Spending Cycles, Daily Pace & Runway](#spending-cycles-daily-pace--runway)
-  - [IOUs & Paybacks](#ious--paybacks)
-  - [Category Breakdown & Balance Curve](#category-breakdown--balance-curve)
-  - [History, Search, Filters & Undo](#history-search-filters--undo)
-  - [Privacy Mode, Currencies & Backups](#privacy-mode-currencies--backups)
-  - [Quick-Repeat Entries & URL Shortcuts](#quick-repeat-entries--url-shortcuts)
-- [Data Model & Storage](#data-model--storage)
-- [Project Structure](#project-structure)
-- [Local Development & Building](#local-development--building)
-- [GitHub Releases & CI/CD](#github-releases--cicd)
-- [Troubleshooting & Known Caveats](#troubleshooting--known-caveats)
-- [Roadmap](#roadmap)
+**StashLog** is a private, offline-first **Money In & Money Out** desktop and web tracker built for people with irregular income, multiple pockets, and informal IOUs. It runs inside an Electron desktop shell (`main.js` + `electron-builder`) backed by a single-file web application (`index.html`), a Web App Manifest (`manifest.json`), and a service worker (`sw.js`). All balances, categories, notes, and settings stay local in `localStorage`—no accounts, no cloud sync, and no backend server.
 
----
-
-## Why StashLog Exists
-
-Traditional budgeting apps assume fixed monthly paychecks, bank API connections, and a single balance number. In real life, money arrives in chunks (multi-month allowances, freelance payouts, gifts, refunds), sits split across physical cash, mobile wallets, and bank accounts, and temporarily leaves as loans to friends.
-
-StashLog focuses on four practical questions:
-1. **How much do I actually have right now—and in which pocket?**[cite: 8]
-2. **How fast am I burning through this cycle compared to the last one?**[cite: 8]
-3. **How many days will my remaining money last at this pace?**[cite: 8]
-4. **Who still owes me money?**[cite: 8]
+> **Downloading for Windows?** Use the direct links above or go to **[Releases](https://github.com/AdinAdhikary/StashLog/releases/latest)** and grab **`StashLog-Setup.exe`** (installer) or **`StashLog.exe`** (portable). Do **not** download **Source code (zip)** or **tar.gz** expecting prebuilt binaries.
 
 ---
 
@@ -46,88 +42,72 @@ StashLog focuses on four practical questions:
 
 ### Windows (Installer & Portable)
 
-From **[GitHub Releases](https://github.com/0hStealth/stashlog/releases/latest)**:
+- **`StashLog-Setup.exe`** — NSIS installer (`oneClick: false`, `allowToChangeInstallationDirectory: true`). Lets you choose the installation directory and creates Start Menu and uninstaller shortcuts.
+- **`StashLog.exe`** — Portable Electron build. Opens directly with no installation step.
 
-- **`StashLog-Setup.exe`** — NSIS installer (`oneClick: false`, `allowToChangeInstallationDirectory: true`). Lets you pick the installation directory and creates Start Menu/uninstaller entries[cite: 5].
-- **`StashLog.exe`** — Portable Electron build. Runs directly without installing.
-
-**SmartScreen note:** Because the Windows binaries are currently built without a paid code-signing certificate, Windows Defender SmartScreen may block first launch. Click **More info → Run anyway**.
+**SmartScreen note:** Because the Windows binaries are currently unsigned, Windows Defender SmartScreen may show a warning on first launch. Click **More info → Run anyway**.
 
 ### macOS & Linux
 
-Manual Windows uploads in Releases do not include macOS or Linux binaries. Cross-platform desktop builds are designed to run via GitHub Actions on `v*` tags (see [GitHub Releases & CI/CD](#github-releases--cicd)).
+Manual Windows uploads do not include macOS or Linux binaries. Automated cross-platform desktop builds are configured via GitHub Actions on `v*` tags (see [GitHub Releases & CI/CD](#github-releases--cicd)).
 
-### Mobile (PWA & Future Native Track)
+### Mobile (PWA)
 
-Electron only targets desktop OSes—it cannot compile into an Android APK/AAB or iOS IPA. When hosted over HTTPS (for example, GitHub Pages, Cloudflare Pages, or Netlify), StashLog ships with PWA support[cite: 4, 7, 8]:
+Electron only targets desktop operating systems and cannot compile into an Android APK/AAB or iOS IPA. When hosted over HTTPS (for example, GitHub Pages, Cloudflare Pages, or Netlify), StashLog works as an installable Progressive Web App:
 
-- **Android (Chrome):** Open the `⋮` menu → **Install app** or **Add to Home screen**[cite: 8].
-- **iPhone / iPad (Safari):** Tap **Share (⬆️)** → **Add to Home Screen**[cite: 8].
+- **Android (Chrome):** Open the `⋮` menu → **Install app** or **Add to Home screen**.
+- **iPhone / iPad (Safari):** Tap **Share (⬆️)** → **Add to Home Screen**.
 
 ---
 
-## Features & How They Work
+## Features
 
 ### Multi-Pocket Balances & Transfers
-
-StashLog computes live balances across three pockets from your transaction ledger:
+Live balances across three pockets computed straight from your ledger:
 - **Cash** (`💵`)
 - **Mobile Wallet** (`📱`)
 - **Bank** (`🏦`)
 
-Moving funds between pockets (for example, an ATM withdrawal from Bank to Cash) is recorded as a `transfer` entry so your total net balance stays unchanged while each pocket updates accurately[cite: 8]. Clicking any pocket pill in the hero card filters the history list to transactions touching that pocket[cite: 8].
+Moving funds between pockets (for example, an ATM withdrawal from Bank to Cash) is recorded as a `transfer` entry so your net total stays accurate while each pocket updates cleanly. Click any pocket pill in the hero card to filter history to that pocket.
 
 ### Spending Cycles, Daily Pace & Runway
-
-- **Cycle starts:** Inflows marked as starting a cycle define the active cycle window (with multi-pocket inflows on the same start date grouped into the cycle pool)[cite: 8].
-- **Progress bar:** Shows the percentage of the current cycle remaining and color-shifts as runway tightens[cite: 8].
-- **Summary cards:**
-  - **Last Big Money In:** Amount, date/age, and label of the active cycle[cite: 8].
-  - **Daily Spending Average:** Cycle spend divided by elapsed days, plus an approximate 30-day projection and previous-cycle comparison when available[cite: 8].
-  - **Will Last About:** Estimated days and approximate months remaining at your current daily spend rate[cite: 8].
+- **Cycle starts:** Inflows marked as starting a cycle define the active spending window (multi-pocket inflows on the same start date are grouped into the cycle pool).
+- **Progress bar:** Tracks the percentage of the current cycle remaining and color-shifts as runway tightens.
+- **Summary cards:** Displays **Last Big Money In**, **Daily Spending Average** (with ~30-day projection and previous-cycle comparison), and **Will Last About** (estimated days/months remaining at your current pace).
 
 ### IOUs & Paybacks
-
-- **Flagging an IOU:** When logging Money Out (or selecting **Lent / IOU**), mark the entry as an IOU so it leaves your pocket immediately without inflating your spending totals[cite: 8].
-- **Settling:** The **People Owe You** card lists open IOUs and lets you mark them **Got Paid Back**, depositing the payback into a chosen pocket and linking it to the original loan[cite: 8].
+- Flag any outflow as an **IOU** so it leaves your pocket immediately without inflating spending totals.
+- Settle loans inside the **People Owe You** card by clicking **Got Paid Back**, depositing the repayment into a chosen pocket and linking it to the original entry.
 
 ### Category Breakdown & Balance Curve
-
-- **Where Money Went:** Stacked bar and clickable category list scoped to **This Cycle**, **30 Days**, or **All Time** (excluding open/unsettled IOUs from spend totals). Clicking a category cross-filters the history list[cite: 8].
-- **Money Left Over Time:** Interactive SVG balance curve with hover/touch scrubbing and a zero-baseline dashed reference[cite: 8].
+- **Where Money Went:** Stacked bar and clickable category breakdown scoped to **This Cycle**, **30 Days**, or **All Time** (unsettled IOUs excluded). Click any category to cross-filter history.
+- **Money Left Over Time:** Interactive SVG balance curve with hover/touch scrubbing and a dashed zero-baseline reference.
 
 ### History, Search, Filters & Undo
-
-- Grouped by day with daily In/Out summaries[cite: 8].
-- Filter by **All**, **Money Out**, **Money In**, **Moves**, **IOUs**, or **This Cycle**, plus free-text search across notes, categories, and dates[cite: 8].
-- Every entry can be edited or deleted; deletions expose a 5-second **Undo** toast (and revert linked IOU payback states)[cite: 8].
+- Daily grouped ledger with In/Out summaries.
+- Filter by **All**, **Money Out**, **Money In**, **Moves**, **IOUs**, or **This Cycle**, plus free-text search across notes, categories, and dates.
+- Edit or delete any entry; deletions expose a 5-second **Undo** toast that also reverts linked IOU payback states.
 
 ### Privacy Mode, Currencies & Backups
+- **Privacy blur:** Toggle the eye/blur button in the top bar to hide sensitive amounts across the screen.
+- **Currencies:** Switch between `৳` (BDT), `$` (USD), `€` (EUR), `£` (GBP), and `₹` (INR). Defaults to `৳` for `Asia/Dhaka` and `$` otherwise.
+- **Backups & reminders:** Surfaces a reminder dot/banner after 12 non-demo edits since your last backup. Supports **JSON backup & restore**, **CSV export**, **Example/demo data**, and **Reset & Start Fresh**.
 
-- **Privacy blur:** Toggle the eye/blur button in the top bar to blur sensitive amounts across the UI[cite: 8].
-- **Currencies:** Switch between `৳` (BDT), `$` (USD), `€` (EUR), `£` (GBP), and `₹` (INR)[cite: 8]. Defaults to `৳` for `Asia/Dhaka` time zones and `$` otherwise[cite: 8].
-- **Backups & reminders:** After 12 non-demo edits since the last backup, StashLog surfaces a reminder dot and banner[cite: 8]. Supports:
-  - **JSON backup & restore** (`.json` array of transactions)[cite: 8]
-  - **CSV export** (`.csv` spreadsheet with Date, Type, Pocket, Category, Amount, Note, and IOU status)[cite: 8]
-  - **Example/demo data** and **Reset & Start Fresh**[cite: 8]
-
-### Quick-Repeat Entries & URL Shortcuts
-
-- **Quick Repeat:** When logging Money Out, StashLog surfaces up to 4 frequent/recent expenses as one-tap chips[cite: 8].
-- **Action query params & manifest shortcuts:** Opening `./index.html?action=out`, `?action=in`, or `?action=transfer` opens the corresponding entry modal immediately (also wired in `manifest.json` shortcuts)[cite: 4, 8].
+### Quick-Repeat & Shortcuts
+- **Quick Repeat:** Up to 4 frequent/recent expenses surface as one-tap chips when logging Money Out.
+- **Action URLs:** Opening `./index.html?action=out`, `?action=in`, or `?action=transfer` launches the matching modal immediately (wired into `manifest.json` shortcuts).
 
 ---
 
 ## Data Model & Storage
 
-`index.html` stores state in browser `localStorage` under two keys[cite: 8]:
+State is persisted in `localStorage` under two keys:
+- `StashLog_v3_data`: `{ initialized, transactions, isDemo, changesSinceBackup, lastBackupAt, backupReminderDismissedAt }`
+- `StashLog_v3_settings`: `{ currency, privacyMode }`
 
-- `StashLog_v3_data`: `{ initialized, transactions, isDemo, changesSinceBackup, lastBackupAt, backupReminderDismissedAt }`[cite: 8]
-- `StashLog_v3_settings`: `{ currency, privacyMode }`[cite: 8]
-
-Transaction records use one of three shapes[cite: 8]:
-- **Inflow / Outflow:** `id`, `type` (`"in"` | `"out"`), `amount`, `pocket` (`"cash"` | `"mobile"` | `"bank"`), `category`, `note`, `date` (`YYYY-MM-DD`), optional `isCycleStart`, `isIOU`, `iouSettled`, `isIOUPayback`, `linkedIouId`[cite: 8]
-- **Transfer:** `id`, `type: "transfer"`, `amount`, `fromPocket`, `toPocket`, `note`, `date`[cite: 8]
+Transaction records follow one of three shapes:
+- **Inflow / Outflow:** `id`, `type` (`"in"` | `"out"`), `amount`, `pocket` (`"cash"` | `"mobile"` | `"bank"`), `category`, `note`, `date` (`YYYY-MM-DD`), optional `isCycleStart`, `isIOU`, `iouSettled`, `isIOUPayback`, `linkedIouId`
+- **Transfer:** `id`, `type: "transfer"`, `amount`, `fromPocket`, `toPocket`, `note`, `date`
 
 ---
 
@@ -143,6 +123,6 @@ stashlog/
 ├── main.js             # Electron main process (BrowserWindow, external link handling)
 ├── manifest.json       # PWA manifest, SVG icons, and quick-action shortcuts
 ├── sw.js               # Cache-first asset / network-first HTML service worker
-├── package.json        # Electron & electron-builder Windows config
+├── package.json        # Electron & electron-builder configuration
 ├── package-lock.json   # Locked npm dependency tree
 └── .gitignore          # Ignores node_modules/, dist/, stashlog-dist*, .DS_Store
