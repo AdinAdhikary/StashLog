@@ -2,7 +2,10 @@
   "name": "stashlog",
   "version": "1.0.5",
   "description": "StashLog — Simple Money In & Money Out",
-  "author": "StashLog",
+  "author": {
+    "name": "StashLog",
+    "email": "noreply@stashlog.app"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -58,6 +61,7 @@
         "deb"
       ],
       "icon": "build/icon.png",
+      "maintainer": "StashLog <noreply@stashlog.app>",
       "category": "Office",
       "artifactName": "${productName}-${arch}.${ext}"
     }
