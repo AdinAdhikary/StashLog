@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="build/icon.png" alt="StashLog Logo" width="140" />
+  <img src="build/icon.ico" alt="StashLog Logo" width="140" />
 
   <h1>StashLog</h1>
 
